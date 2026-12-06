@@ -1,9 +1,32 @@
 # Adding a React Lua Dependency
 
 !!! warning
-	This page is written for internal Roblox employees, and makes reference in its entirety to internal tools and workflows you likely do not have access to. If you'd like to rewrite this page with installation instructions relevant to Roblox developers, please see [this](https://github.com/jsdotlua/react-lua/issues/22) issue.
+	The Rotriever sections of this page are for internal Roblox projects and refer to internal tools. If you are a Roblox game or plugin developer, use the Wally instructions below.
 
 ---
+
+## Installing with Wally (Roblox game and plugin developers)
+
+React Lua is published on the Wally package registry. You need Rojo and Wally installed; the Roblox documentation on external tools explains how to set them up.
+
+In your Rojo project folder, run `wally init` if you do not have a `wally.toml` yet. Then add the packages to the `[dependencies]` section:
+
+```toml
+[dependencies]
+react = "jsdotlua/react@17.2.1"
+react-roblox = "jsdotlua/react-roblox@17.2.1"
+```
+
+Run `wally install`, then require the packages from the generated `Packages` folder:
+
+```lua
+local React = require(ReplicatedStorage.Packages.react)
+local ReactRoblox = require(ReplicatedStorage.Packages["react-roblox"])
+```
+
+---
+
+## Internal Roblox projects (Rotriever)
 
 React Lua is available as a collection of packages hosted in the https://github.com/jsdotlua/react-lua repository. Internal Roblox projects use a package manager called [Rotriever](https://github.com/roblox/rotriever) to resolve and manage dependencies.
 
